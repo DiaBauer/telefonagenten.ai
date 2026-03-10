@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telefonagenten.ai – KI-Telefonassistent 24/7 | Automatisch erreichbar</title>
+  <meta name="description" content="KI-Telefonagenten für Friseure, Physiotherapeuten, Immobilienmakler & mehr. Automatische Terminbuchung, 24/7 erreichbar, DSGVO-konform. Jetzt live testen: +49 30 75679131" />
+  <meta name="keywords" content="Telefonagent, KI Telefonassistent, AI Telefon, automatische Terminbuchung, Sprachassistent, 24/7 erreichbar, DSGVO-konform" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="telefonagenten.ai – ein Service von ki.services" />
+  <link rel="canonical" href="https://telefonagenten.ai/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Telefonagenten.ai – KI-Telefonassistent für Ihr Unternehmen" />
+  <meta property="og:description" content="24/7 automatisch erreichbar. Nie wieder verpasste Anrufe. Jetzt live testen!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://telefonagenten.ai/" />
+  <meta property="og:locale" content="de_DE" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Telefonagenten.ai",
+    "description": "KI-Telefonassistent für Unternehmen – automatische Terminbuchung, Kundenservice und 24/7-Erreichbarkeit",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Telefon / SIP / PSTN",
+    "offers": [
+      { "@type": "Offer", "name": "Solo", "price": "99", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Team", "price": "299", "priceCurrency": "EUR" }
+    ],
+    "url": "https://telefonagenten.ai",
+    "provider": { "@type": "Organization", "name": "ki.services", "url": "https://ki.services" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Was ist ein KI-Telefonagent?", "acceptedAnswer": { "@type": "Answer", "text": "Ein KI-Telefonagent ist ein KI-System, das eingehende und ausgehende Telefonanrufe automatisch abwickelt – über das klassische Telefonnetz. Er nimmt Anrufe entgegen, bucht Termine, beantwortet Fragen und leitet bei Bedarf weiter." } },
+      { "@type": "Question", "name": "Ist der Telefonagent DSGVO-konform?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Unsere Lösung ist vollständig DSGVO-konform mit EU-Hosting auf deutschen Servern in Nürnberg." } },
+      { "@type": "Question", "name": "Wie schnell kann ich starten?", "acceptedAnswer": { "@type": "Answer", "text": "Mit dem KI-Onboarding (149 €) erhalten Sie in kürzester Zeit Ihren fertigen Prompt. Beim persönlichen Onboarding (2.000 €) richtet ein Experte alles vollständig für Sie ein." } },
+      { "@type": "Question", "name": "Kann der Agent Termine buchen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Der KI-Telefonagent kann direkt in Ihren Kalender (Google Calendar, Outlook, u.v.m.) integriert werden." } }
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --blue-light: #60a5fa;
+      --cyan-light: #22d3ee;
+      --dark: #020c18;
+      --dark-2: #050d1a;
+      --dark-3: #0a1628;
+      --slate: #94a3b8;
+      --slate-light: #cbd5e1;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--dark);
+      color: #e2e8f0;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── GRADIENT MESH BACKGROUND ── */
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(59,130,246,.14) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(6,182,212,.10) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 60% 30%, rgba(59,130,246,.07) 0%, transparent 50%),
+        radial-gradient(ellipse 70% 60% at 10% 70%, rgba(6,182,212,.05) 0%, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3, h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── GLASSMORPHISM CARD ── */
+    .glass-card {
+      position: relative;
+      background: rgba(2, 12, 24, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      isolation: isolate;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(59,130,246,.7) 0%, rgba(6,182,212,.4) 40%, rgba(255,255,255,.05) 60%, rgba(59,130,246,.2) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(59,130,246,.12) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity .4s ease;
+      pointer-events: none;
+    }
+    .glass-card:hover::after { opacity: 1; }
+
+    /* ── NAVIGATION ── */
+    .nav-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(2,12,24,.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(59,130,246,.12);
+      transition: background .3s ease;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .75rem;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px rgba(59,130,246,.4);
+      flex-shrink: 0;
+    }
+    .nav-logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff; }
+    .nav-logo-text span { color: #22d3ee; }
+    .nav-logo-sub { font-size: .7rem; color: rgba(148,163,184,.6); margin-top: -2px; font-family: 'Inter', sans-serif; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { font-size: .875rem; font-weight: 500; color: rgba(148,163,184,.85); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { display: flex; align-items: center; gap: .75rem; }
+    .btn-ghost { font-size: .875rem; font-weight: 500; color: #22d3ee; text-decoration: none; display: flex; align-items: center; gap: .4rem; transition: color .2s; }
+    .btn-ghost:hover { color: #67e8f9; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      color: #fff; font-weight: 600; font-size: .875rem;
+      padding: .625rem 1.25rem; border-radius: .75rem;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 0 24px rgba(59,130,246,.4);
+      transition: all .25s ease;
+    }
+    .btn-primary:hover { box-shadow: 0 0 36px rgba(59,130,246,.65); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent;
+      border: 1px solid rgba(59,130,246,.45);
+      color: #93c5fd; font-weight: 600; font-size: .875rem;
+      padding: .625rem 1.25rem; border-radius: .75rem;
+      text-decoration: none; cursor: pointer;
+      transition: all .25s ease;
+    }
+    .btn-secondary:hover { border-color: rgba(59,130,246,.8); color: #fff; background: rgba(59,130,246,.08); }
+    .btn-xl {
+      font-size: 1.0625rem; padding: 1rem 2rem; border-radius: 1rem;
+      font-weight: 700;
+    }
+
+    /* Mobile menu */
+    .nav-mobile-btn { display: none; background: none; border: none; color: #fff; cursor: pointer; }
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 1rem;
+      padding: 1.25rem 1.5rem 1.5rem;
+      background: rgba(2,12,24,.97);
+      border-top: 1px solid rgba(59,130,246,.12);
+    }
+    .mobile-menu a { color: rgba(148,163,184,.9); text-decoration: none; font-size: .9rem; font-weight: 500; padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.04); }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-mobile-btn { display: flex; }
+      .mobile-menu.open { display: flex; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      padding: 100px 1.5rem 80px;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .375rem .875rem .375rem .5rem;
+      background: rgba(6,182,212,.08);
+      border: 1px solid rgba(6,182,212,.28);
+      border-radius: 2rem;
+      font-size: .8rem; font-weight: 500; color: #67e8f9;
+      margin-bottom: 1.5rem; letter-spacing: .02em;
+      backdrop-filter: blur(8px);
+    }
+    .badge-dot {
+      position: relative; width: 8px; height: 8px; flex-shrink: 0;
+    }
+    .badge-dot::before, .badge-dot::after {
+      content: ''; position: absolute; inset: 0; border-radius: 50%; background: #06b6d4;
+    }
+    .badge-dot::after {
+      background: transparent;
+      border: 1.5px solid #06b6d4;
+      animation: badgePing 1.8s ease-out infinite;
+    }
+    @keyframes badgePing {
+      0% { transform: scale(1); opacity: .8; }
+      80% { transform: scale(2.5); opacity: 0; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800; color: #fff;
+      margin-bottom: 1.5rem; line-height: 1.1;
+    }
+    .hero p {
+      font-size: 1.125rem; color: rgba(203,213,225,.8);
+      line-height: 1.7; margin-bottom: 2.25rem; max-width: 520px;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    .trust-item {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .8125rem; color: rgba(148,163,184,.75);
+    }
+    .trust-icon { color: #10b981; flex-shrink: 0; }
+
+    /* Phone widget */
+    .phone-widget {
+      position: relative;
+      background: linear-gradient(135deg, rgba(15,32,64,.97), rgba(5,13,26,.99));
+      border: 1px solid rgba(59,130,246,.45);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow:
+        0 0 70px rgba(59,130,246,.18),
+        inset 0 1px 0 rgba(255,255,255,.05);
+      animation: widgetFloat 6s ease-in-out infinite;
+    }
+    @keyframes widgetFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .widget-header {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .widget-avatar {
+      position: relative; width: 52px; height: 52px; flex-shrink: 0;
+    }
+    .widget-avatar-inner {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 24px rgba(59,130,246,.5);
+    }
+    .widget-avatar-dot {
+      position: absolute; bottom: -2px; right: -2px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #050d1a;
+      animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    .widget-title { font-weight: 700; font-size: 1rem; color: #fff; }
+    .widget-sub { font-size: .8rem; color: rgba(148,163,184,.7); margin-top: 2px; }
+
+    /* Chat bubbles */
+    .chat { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.5rem; }
+    .bubble {
+      max-width: 80%; padding: .7rem 1rem;
+      border-radius: 1.125rem; font-size: .85rem; line-height: 1.5;
+      opacity: 0; transform: translateY(10px);
+      animation: bubbleIn .4s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    .bubble-agent {
+      align-self: flex-start;
+      background: linear-gradient(135deg, rgba(59,130,246,.22), rgba(6,182,212,.15));
+      border: 1px solid rgba(59,130,246,.35);
+      border-bottom-left-radius: .35rem;
+      color: #e2e8f0;
+      animation-delay: .3s;
+    }
+    .bubble-user {
+      align-self: flex-end;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-bottom-right-radius: .35rem;
+      color: #cbd5e1;
+      animation-delay: 1.1s;
+    }
+    .bubble-agent-2 { animation-delay: 2s; }
+    .bubble-user-2 { animation-delay: 2.9s; }
+    @keyframes bubbleIn { to { opacity: 1; transform: translateY(0); } }
+
+    /* Sound wave */
+    .soundwave { display: flex; align-items: center; gap: 3px; height: 32px; }
+    .sw-bar {
+      width: 3px; border-radius: 3px;
+      background: linear-gradient(180deg, #3b82f6, #06b6d4);
+      animation: swBar 1.1s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .sw-bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .sw-bar:nth-child(2) { height: 14px; animation-delay: .1s; }
+    .sw-bar:nth-child(3) { height: 22px; animation-delay: .2s; }
+    .sw-bar:nth-child(4) { height: 28px; animation-delay: .3s; }
+    .sw-bar:nth-child(5) { height: 32px; animation-delay: .4s; background: linear-gradient(180deg,#60a5fa,#22d3ee); }
+    .sw-bar:nth-child(6) { height: 28px; animation-delay: .3s; }
+    .sw-bar:nth-child(7) { height: 22px; animation-delay: .2s; }
+    .sw-bar:nth-child(8) { height: 14px; animation-delay: .1s; }
+    .sw-bar:nth-child(9) { height: 6px; animation-delay: 0s; }
+    @keyframes swBar {
+      0%, 100% { transform: scaleY(.25); opacity: .5; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .widget-wave-row {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(59,130,246,.07);
+      border: 1px solid rgba(59,130,246,.18);
+      border-radius: 999px;
+      padding: .625rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .widget-wave-text { font-size: .8rem; color: rgba(148,163,184,.8); }
+    .widget-number-btn {
+      display: flex; align-items: center; justify-content: center; gap: .625rem;
+      width: 100%;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      color: #fff; font-weight: 700; font-size: .95rem;
+      padding: .875rem; border-radius: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 0 30px rgba(59,130,246,.45);
+      transition: all .25s ease;
+    }
+    .widget-number-btn:hover { box-shadow: 0 0 50px rgba(59,130,246,.7); transform: translateY(-2px); }
+    .widget-disclaimer { text-align: center; font-size: .72rem; color: rgba(148,163,184,.5); margin-top: .75rem; }
+
+    /* ── LOGOS BAR ── */
+    .logos-bar {
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.04);
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .logos-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .logos-label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(148,163,184,.5); margin-bottom: 1.5rem; font-weight: 500; }
+    .logos-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2rem 3rem; }
+    .logo-pill {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .875rem; font-weight: 600;
+      color: rgba(148,163,184,.5); letter-spacing: -.01em;
+    }
+    .logo-pill svg { opacity: .5; }
+
+    /* ── STATS ── */
+    .stats-section { padding: 5rem 1.5rem; }
+    .stats-inner { max-width: 1200px; margin: 0 auto; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .stat-card {
+      text-align: center; padding: 2rem 1.5rem;
+    }
+    .stat-number {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      background: linear-gradient(135deg, #fff 30%, #06b6d4 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; display: inline-block; line-height: 1;
+    }
+    .stat-label {
+      font-size: .8rem; color: rgba(148,163,184,.8);
+      letter-spacing: .08em; text-transform: uppercase;
+      margin-top: .5rem; font-weight: 500;
+      position: relative; display: inline-block;
+    }
+    .stat-label::before {
+      content: ''; position: absolute; bottom: -6px; left: 50%;
+      transform: translateX(-50%); width: 24px; height: 2px;
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      border-radius: 2px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .section { padding: 6rem 1.5rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: .75rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: #22d3ee; margin-bottom: .875rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 800;
+      color: #fff; margin-bottom: 1rem; max-width: 640px;
+    }
+    .section-desc {
+      font-size: 1.0625rem; color: rgba(148,163,184,.85);
+      max-width: 580px; line-height: 1.7; margin-bottom: 4rem;
+    }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; position: relative;
+    }
+    .step-card { position: relative; }
+    .step-number {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      color: #3b82f6; margin-bottom: 1.25rem;
+    }
+    .step-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(59,130,246,.12);
+      border: 1px solid rgba(59,130,246,.3);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem; color: #60a5fa;
+    }
+    .step-title { font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: .625rem; }
+    .step-desc { font-size: .9rem; color: rgba(148,163,184,.8); line-height: 1.65; }
+
+    /* ── INDUSTRIES ── */
+    .tabs-wrapper { margin-bottom: 2.5rem; }
+    .tab-list {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      padding: .375rem; width: fit-content;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: .875rem;
+    }
+    .tab-btn {
+      position: relative; padding: .6rem 1.25rem;
+      border: none; background: transparent; border-radius: .625rem;
+      font-family: 'Inter', sans-serif; font-size: .875rem; font-weight: 500;
+      color: rgba(148,163,184,.8); cursor: pointer;
+      transition: color .25s ease, background .25s ease;
+      white-space: nowrap; border: 1px solid transparent;
+    }
+    .tab-btn:hover:not(.active) { color: rgba(255,255,255,.85); background: rgba(59,130,246,.06); }
+    .tab-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(59,130,246,.3), rgba(6,182,212,.2));
+      border-color: rgba(59,130,246,.4);
+      box-shadow: 0 0 20px rgba(59,130,246,.2), inset 0 1px 0 rgba(255,255,255,.1);
+    }
+    .tab-panel { display: none; animation: panelIn .35s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes panelIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .industry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .industry-card {
+      cursor: default; transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .industry-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(59,130,246,.18); }
+    .industry-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(59,130,246,.2), rgba(6,182,212,.15));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1rem;
+    }
+    .industry-title { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: .5rem; }
+    .industry-desc { font-size: .875rem; color: rgba(148,163,184,.8); line-height: 1.6; }
+
+    /* ── COMPARISON TABLE ── */
+    .compare-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      font-size: .9rem; font-family: 'Inter', sans-serif;
+    }
+    .compare-table th {
+      padding: 1rem 1.25rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: rgba(148,163,184,.7);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      white-space: nowrap;
+    }
+    .compare-table td {
+      padding: .875rem 1.25rem;
+      color: rgba(226,232,240,.85);
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tbody tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+    .compare-table tbody tr:hover td { background: rgba(59,130,246,.05); }
+    .col-hi {
+      background: linear-gradient(180deg, rgba(59,130,246,.14) 0%, rgba(6,182,212,.08) 100%) !important;
+      border-left: 1px solid rgba(59,130,246,.28) !important;
+      border-right: 1px solid rgba(59,130,246,.28) !important;
+      color: #fff !important; font-weight: 500;
+    }
+    .col-hi-head {
+      color: #60a5fa !important;
+      border-top: 2px solid #3b82f6 !important;
+      border-left: 1px solid rgba(59,130,246,.28) !important;
+      border-right: 1px solid rgba(59,130,246,.28) !important;
+      background: rgba(59,130,246,.1) !important;
+    }
+    .check-y { color: #06b6d4; font-weight: 700; margin-right: .4rem; }
+    .check-n { color: rgba(148,163,184,.35); margin-right: .4rem; }
+
+    /* ── PRICING ── */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: start; }
+    .pricing-card {
+      position: relative;
+      background: rgba(2,12,24,.7);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 1.5rem; padding: 2.25rem 1.75rem;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card-featured {
+      background: linear-gradient(160deg, rgba(59,130,246,.18) 0%, rgba(2,12,24,.88) 50%, rgba(6,182,212,.12) 100%);
+      border-color: rgba(59,130,246,.5);
+      box-shadow: 0 0 0 1px rgba(59,130,246,.18), 0 24px 60px rgba(59,130,246,.18), 0 0 80px rgba(6,182,212,.05);
+      transform: scale(1.03); z-index: 2;
+    }
+    .pricing-card-featured:hover { transform: scale(1.03) translateY(-4px); }
+    .pricing-badge-wrap { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); }
+    .pricing-badge {
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      color: #fff; font-size: .72rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .35rem 1.125rem; border-radius: 2rem; white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(59,130,246,.55);
+      animation: badgeGlow 2.5s ease-in-out infinite;
+    }
+    @keyframes badgeGlow {
+      0%, 100% { box-shadow: 0 4px 20px rgba(59,130,246,.55); }
+      50% { box-shadow: 0 4px 32px rgba(59,130,246,.9), 0 0 48px rgba(6,182,212,.3); }
+    }
+    .pricing-tier { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(148,163,184,.7); margin-bottom: 1rem; }
+    .pricing-price {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: clamp(2.25rem, 4vw, 3rem);
+      color: #fff; line-height: 1;
+    }
+    .pricing-price sup { font-size: 1.1rem; font-weight: 500; color: #94a3b8; vertical-align: super; font-family: 'Inter', sans-serif; }
+    .pricing-price sub { font-size: .85rem; font-weight: 400; color: #64748b; font-family: 'Inter', sans-serif; }
+    .pricing-tagline { font-size: .9rem; color: rgba(148,163,184,.75); margin: .75rem 0 1.5rem; line-height: 1.5; }
+    .pricing-divider { border: none; border-top: 1px solid rgba(255,255,255,.07); margin: 1.5rem 0; }
+    .pricing-features { display: flex; flex-direction: column; gap: .65rem; margin-bottom: 1.75rem; }
+    .pricing-feat { display: flex; align-items: flex-start; gap: .625rem; font-size: .875rem; color: rgba(203,213,225,.85); }
+    .feat-check { color: #06b6d4; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── DEMO / CTA ── */
+    .cta-section {
+      padding: 7rem 1.5rem; position: relative; overflow: hidden;
+    }
+    .cta-inner {
+      max-width: 760px; margin: 0 auto; text-align: center;
+    }
+    .cta-glow {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(59,130,246,.12), transparent);
+      pointer-events: none;
+    }
+
+    /* ── DEMO FORM ── */
+    .demo-form {
+      display: flex; flex-direction: column; gap: 1rem;
+      background: rgba(2,12,24,.8);
+      border: 1px solid rgba(59,130,246,.25);
+      border-radius: 1.25rem; padding: 2rem;
+      backdrop-filter: blur(16px);
+      max-width: 520px; margin: 2.5rem auto 0;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field { display: flex; flex-direction: column; gap: .5rem; }
+    .form-field label { font-size: .8rem; font-weight: 500; color: rgba(148,163,184,.8); }
+    .form-field input, .form-field select {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: .625rem; padding: .75rem 1rem;
+      font-size: .9rem; color: #fff; font-family: 'Inter', sans-serif;
+      outline: none; transition: border-color .2s;
+    }
+    .form-field input:focus, .form-field select:focus { border-color: rgba(59,130,246,.6); }
+    .form-field input::placeholder { color: rgba(148,163,184,.4); }
+    .form-field select option { background: #0a1628; }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: .875rem; max-width: 800px; margin: 0 auto; }
+    .faq-item {
+      background: rgba(2,12,24,.6);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 1rem; overflow: hidden;
+      transition: border-color .25s;
+    }
+    .faq-item.open { border-color: rgba(59,130,246,.35); }
+    .faq-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 1.25rem 1.5rem;
+      background: none; border: none; cursor: pointer;
+      font-size: .9375rem; font-weight: 600; color: #fff;
+      text-align: left; gap: 1rem; font-family: 'Inter', sans-serif;
+    }
+    .faq-icon {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(59,130,246,.15); border: 1px solid rgba(59,130,246,.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: transform .3s ease, background .3s;
+      color: #60a5fa;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(59,130,246,.3); }
+    .faq-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s ease, padding .3s ease;
+      padding: 0 1.5rem;
+    }
+    .faq-item.open .faq-body { max-height: 400px; padding: 0 1.5rem 1.25rem; }
+    .faq-body p { font-size: .9rem; color: rgba(148,163,184,.85); line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 3.5rem 1.5rem 2rem;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-brand { max-width: 280px; }
+    .footer-logo { display: flex; align-items: center; gap: .625rem; margin-bottom: .875rem; text-decoration: none; }
+    .footer-logo-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #3b82f6, #06b6d4); display: flex; align-items: center; justify-content: center; }
+    .footer-logo-text { font-family: 'Syne', sans-serif; font-weight: 700; color: #fff; font-size: 1rem; }
+    .footer-logo-text span { color: #22d3ee; }
+    .footer-tagline { font-size: .85rem; color: rgba(148,163,184,.65); line-height: 1.6; }
+    .footer-col h4 { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(148,163,184,.6); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .625rem; }
+    .footer-col a { font-size: .875rem; color: rgba(148,163,184,.75); text-decoration: none; transition: color .2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.05); }
+    .footer-copy { font-size: .8rem; color: rgba(148,163,184,.5); }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { font-size: .8rem; color: rgba(148,163,184,.5); text-decoration: none; }
+    .footer-legal a:hover { color: rgba(148,163,184,.9); }
+
+    /* ── SCROLL REVEAL ── */
+    [data-reveal] { opacity: 0; will-change: transform, opacity; }
+    [data-reveal="up"].visible { animation: revUp .72s cubic-bezier(.22,1,.36,1) forwards; }
+    [data-reveal="fade"].visible { animation: revFade .6s ease forwards; }
+    [data-delay="1"] { animation-delay: .1s; }
+    [data-delay="2"] { animation-delay: .2s; }
+    [data-delay="3"] { animation-delay: .3s; }
+    [data-delay="4"] { animation-delay: .45s; }
+    [data-delay="5"] { animation-delay: .6s; }
+    [data-delay="6"] { animation-delay: .75s; }
+    @keyframes revUp { from { opacity: 0; transform: translateY(36px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    @keyframes revFade { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .industry-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+      .pricing-card-featured { transform: none; }
+      .pricing-card-featured:hover { transform: translateY(-4px); }
+    }
+    @media (max-width: 840px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero { padding-top: 88px; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-ctas { justify-content: center; }
+      .trust-row { justify-content: center; }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .industry-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .section { padding: 4rem 1.25rem; }
+      .footer-top { flex-direction: column; gap: 2rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── MISC ── */
+    ::selection { background: rgba(59,130,246,.35); color: #fff; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020c18; }
+    ::-webkit-scrollbar-thumb { background: rgba(59,130,246,.4); border-radius: 3px; }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav class="nav-bar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
+      </div>
+      <div>
+        <div class="nav-logo-text">telefonagenten<span>.ai</span></div>
+        <div class="nav-logo-sub">by ki.services</div>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#wie-es-funktioniert">So funktioniert's</a>
+      <a href="#branchen">Branchen</a>
+      <a href="#vergleich">Vergleich</a>
+      <a href="#preise">Preise</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="tel:+493075679131" class="btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
+        Live testen
+      </a>
+      <a href="#demo" class="btn-primary">Demo anfragen</a>
+    </div>
+
+    <button class="nav-mobile-btn" id="mobileToggle" aria-label="Menü">
+      <svg id="iconMenu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="iconClose" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#wie-es-funktioniert">So funktioniert's</a>
+    <a href="#branchen">Branchen</a>
+    <a href="#vergleich">Vergleich</a>
+    <a href="#preise">Preise</a>
+    <a href="#faq">FAQ</a>
+    <a href="tel:+493075679131" class="btn-primary" style="justify-content:center;margin-top:.5rem">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
+      +49 30 75679131 – Live testen
+    </a>
+  </div>
+</nav>
+
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+
+    <!-- LEFT: Copy -->
+    <div>
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Live &amp; DSGVO-konform · EU-Server Deutschland
+      </div>
+
+      <h1>Ihr Telefon beantwortet<br/><span class="gradient-text">sich von selbst.</span></h1>
+
+      <p>KI-Telefonagenten übernehmen Ihre Anrufe — <strong style="color:#fff">24/7</strong>, in natürlichem Deutsch, ohne Wartezeiten. Termine buchen, Fragen beantworten, Kunden betreuen — vollautomatisch.</p>
+
+      <div class="hero-ctas">
+        <a href="tel:+493075679131" class="btn-primary btn-xl">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
+          Jetzt live testen
+        </a>
+        <a href="#demo" class="btn-secondary btn-xl">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Demo anfragen
+        </a>
+      </div>
+
+      <div class="trust-row">
+        <span class="trust-item">
+          <svg class="trust-icon" width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          Kein Vertrag
+        </span>
+        <span class="trust-item">
+          <svg class="trust-icon" width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          DSGVO-konform
+        </span>
+        <span class="trust-item">
+          <svg class="trust-icon" width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          Deutschsprachig
+        </span>
+        <span class="trust-item">
+          <svg class="trust-icon" width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          Server in Deutschland
+        </span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Phone Widget -->
+    <div style="display:flex;justify-content:center">
+      <div class="phone-widget" style="max-width:360px;width:100%">
+        <div class="widget-header">
+          <div class="widget-avatar">
+            <div class="widget-avatar-inner">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
+            </div>
+            <span class="widget-avatar-dot"></span>
+          </div>
+          <div>
+            <div class="widget-title">Jetzt live testen</div>
+            <div class="widget-sub">Sprechen Sie mit dem echten KI-Agenten</div>
+          </div>
+        </div>
+
+        <!-- Chat Demo -->
+        <div class="chat">
+          <div class="bubble bubble-agent">Guten Tag! Ich bin der Telefonassistent von Praxis Müller. Wie kann ich Ihnen helfen?</div>
+          <div class="bubble bubble-user">Ich würde gerne einen Termin nächste Woche buchen.</div>
+          <div class="bubble bubble-agent bubble-agent-2">Natürlich! Ich habe Dienstag um 10:00 Uhr und Donnerstag um 14:30 Uhr frei. Was passt Ihnen besser?</div>
+          <div class="bubble bubble-user bubble-user-2">Donnerstag wäre super.</div>
+        </div>
+
+        <!-- Wave row -->
+        <div class="widget-wave-row">
+          <div class="soundwave">
+            <div class="sw-bar"></div><div class="sw-bar"></div><div class="sw-bar"></div>
+            <div class="sw-bar"></div><div class="sw-bar"></div><div class="sw-bar"></div>
+            <div class="sw-bar"></div><div class="sw-bar"></div><div class="sw-bar"></div>
+          </div>
+          <div class="widget-wave-text">KI-Agent aktiv · 24/7</div>
+        </div>
+
+        <a href="tel:+493075679131" class="widget-number-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
+          +49 30 75679131 anrufen
+        </a>
+        <div class="widget-disclaimer">Kostenloser Testanruf · kein Vertrag · keine Kreditkarte</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══ LOGOS / SOCIAL PROOF BAR ═══ -->
+<div class="logos-bar">
+  <div class="logos-inner">
+    <div class="logos-label">Kompatibel mit Ihren Tools</div>
+    <div class="logos-row">
+      <div class="logo-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Google Calendar
+      </div>
+      <div class="logo-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Outlook / Exchange
+      </div>
+      <div class="logo-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Calendly
+      </div>
+      <div class="logo-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        WhatsApp Follow-up
+      </div>
+      <div class="logo-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>
+        CRM-Systeme
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ STATS ═══ -->
+<div class="stats-section">
+  <div class="stats-inner">
+    <div class="stats-grid">
+      <div class="stat-card glass-card" data-reveal="up" data-delay="1">
+        <div class="stat-number" data-target="24">0</div>
+        <div style="font-size:.85rem;color:rgba(148,163,184,.5);margin-top:2px">/7 Erreichbarkeit</div>
+        <div class="stat-label" style="margin-top:.625rem">Immer online</div>
+      </div>
+      <div class="stat-card glass-card" data-reveal="up" data-delay="2">
+        <div class="stat-number" data-target="98">0</div>
+        <div style="font-size:.85rem;color:rgba(148,163,184,.5);margin-top:2px">% Erkennungsrate</div>
+        <div class="stat-label" style="margin-top:.625rem">Sprachgenauigkeit</div>
+      </div>
+      <div class="stat-card glass-card" data-reveal="up" data-delay="3">
+        <div class="stat-number" data-target="3">0</div>
+        <div style="font-size:.85rem;color:rgba(148,163,184,.5);margin-top:2px">Sek. Reaktionszeit</div>
+        <div class="stat-label" style="margin-top:.625rem">Keine Wartezeit</div>
+      </div>
+      <div class="stat-card glass-card" data-reveal="up" data-delay="4">
+        <div class="stat-number" data-target="500">0</div>
+        <div style="font-size:.85rem;color:rgba(148,163,184,.5);margin-top:2px">+ Gespräche/Tag</div>
+        <div class="stat-label" style="margin-top:.625rem">Skalierbar</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="section" id="wie-es-funktioniert">
+  <div class="section-inner">
+    <div data-reveal="up">
+      <div class="section-eyebrow">So funktioniert's</div>
+      <h2 class="section-title">In 3 Schritten zum KI-Telefonagenten</h2>
+      <p class="section-desc">Keine Programmierkenntnisse nötig. Unser Team richtet alles für Sie ein – von der Rufweiterleitung bis zur Kalenderintegration.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card glass-card" data-reveal="up" data-delay="1">
+        <div class="step-number">Schritt 01</div>
+        <div class="step-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="step-title">Onboarding &amp; Prompt</div>
+        <p class="step-desc">Sie beschreiben uns Ihr Unternehmen, Ihre Leistungen und Ihre Wunschantworten. Wir erstellen den perfekten KI-Prompt – auf Wunsch in 24 Stunden.</p>
+      </div>
+
+      <div class="step-card glass-card" data-reveal="up" data-delay="2">
+        <div class="step-number">Schritt 02</div>
+        <div class="step-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
+        </div>
+        <div class="step-title">Rufweiterleitung einrichten</div>
+        <p class="step-desc">Ihr Telefon leitet Anrufe automatisch weiter – zeitgesteuert, nach Klingeldauer oder immer. Keine neue Hardware, keine SIM-Karte.</p>
+      </div>
+
+      <div class="step-card glass-card" data-reveal="up" data-delay="3">
+        <div class="step-number">Schritt 03</div>
+        <div class="step-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="step-title">Fertig – KI übernimmt</div>
+        <p class="step-desc">Ab sofort bucht, beantwortet und betreut Ihr KI-Agent – rund um die Uhr. Termine landen direkt in Ihrem Kalender, Zusammenfassungen per E-Mail.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ INDUSTRIES ═══ -->
+<section class="section" id="branchen" style="padding-top:2rem">
+  <div class="section-inner">
+    <div data-reveal="up">
+      <div class="section-eyebrow">Branchen</div>
+      <h2 class="section-title">Für jede Branche der perfekte Agent</h2>
+      <p class="section-desc">Jeder KI-Agent wird auf Ihre Branche und Ihr Unternehmen zugeschnitten. Hier sind die beliebtesten Einsatzbereiche.</p>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="tabs-wrapper" data-reveal="fade">
+      <div class="tab-list" role="tablist">
+        <button class="tab-btn active" data-tab="gesundheit" role="tab">Gesundheit</button>
+        <button class="tab-btn" data-tab="immobilien" role="tab">Immobilien</button>
+        <button class="tab-btn" data-tab="handwerk" role="tab">Handwerk &amp; KMU</button>
+        <button class="tab-btn" data-tab="dienstleister" role="tab">Dienstleister</button>
+      </div>
+    </div>
+
+    <div id="tab-gesundheit" class="tab-panel active">
+      <div class="industry-grid">
+        <div class="industry-card glass-card">
+          <div class="industry-icon">💆</div>
+          <div class="industry-title">Physiotherapeut</div>
+          <p class="industry-desc">Termine buchen, Warteliste verwalten, Rezepte abfragen – der KI-Agent betreut Patienten professionell und empathisch.</p>
+        </div>
+        <div class="industry-card glass-card">
+          <div class="industry-icon">🦷</div>
+          <div class="industry-title">Zahnarzt / Arztpraxis</div>
+          <p class="industry-desc">Terminbuchung mit Recall, Rezeptanfragen und Weiterleitung bei Notfällen. Entlastet das Praxisteam massiv.</p>
+        </div>
+        <div class="industry-card glass-card">
+          <div class="industry-icon">💇</div>
+          <div class="industry-title">Friseur &amp; Beauty</div>
+          <p class="industry-desc">Online-Buchung per Telefon, Warteliste, Behandlungsnachfragen – sofort bestätigt und in den Kalender eingetragen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-immobilien" class="tab-panel">
+      <div class="industry-grid">
+        <div class="industry-card glass-card">
+          <div class="industry-icon">🏠</div>
+          <div class="industry-title">Immobilienmakler</div>
+          <p class="industry-desc">Besichtigungstermine koordinieren, Exposé-Anfragen qualifizieren, Interessenten qualifizieren – rund um die Uhr.</p>
+        </div>
+        <div class="industry-card glass-card">
+          <div class="industry-icon">🏢</div>
+          <div class="industry-title">Hausverwaltung</div>
+          <p class="industry-desc">Mieteranfragen zu Reparaturen, Schlüsselübergaben und Mietverträgen – strukturiert erfasst und weitergeleitet.</p>
+        </div>
+        <div class="industry-card glass-card">
+          <div class="industry-icon">🔑</div>
+          <div class="industry-title">Property Management</div>
+          <p class="industry-desc">Mehrsprachige Gästebetreuung, Check-in-Infos und Notfallkontakt für Ferienimmobilien und Short-Term-Rentals.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-handwerk" class="tab-panel">
+      <div class="industry-grid">
+        <div class="industry-card glass-card">
+          <div class="industry-icon">🔧</div>
+          <div class="industry-title">Handwerksbetrieb</div>
+          <p class="industry-desc">Angebots­anfragen aufnehmen, Terminvereinbarungen koordinieren, Kundendaten erfassen – ohne Büro­kraft.</p>
+        </div>
+        <div class="industry-card glass-card">
+          <div class="industry-icon">🚗</div>
+          <div class="industry-title">Kfz-Werkstatt</div>
+          <p class="industry-desc">Werkstatttermine buchen, Statusabfragen zu Reparaturen beantworten, Kostenvoranschläge ankündigen.</p>
+        </div>
+        <div class="industry-card glass-card">
+          <div class="industry-icon">🌿</div>
+          <div class="industry-title">Garten &amp; Landschaft</div>
+          <p class="industry-desc">Saisonale Anfragen, Terminvereinbarungen und Angebots­aufnahme – ideal für Betriebe mit wenig Büropersonal.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-dienstleister" class="tab-panel">
+      <div class="industry-grid">
+        <div class="industry-card glass-card">
+          <div class="industry-icon">⚖️</div>
+          <div class="industry-title">Kanzlei &amp; Beratung</div>
+          <p class="industry-desc">Mandantenanfragen aufnehmen, Erstberatungstermine koordinieren, Rückruflisten pflegen – diskret und professionell.</p>
+        </div>
+        <div class="industry-card glass-card">
+          <div class="industry-icon">🎓</div>
+          <div class="industry-title">Bildung &amp; Coaching</div>
+          <p class="industry-desc">Kursanmeldungen, Terminbuchungen für Einzel­coachings, FAQ-Antworten zu Angeboten – vollautomatisch.</p>
+        </div>
+        <div class="industry-card glass-card">
+          <div class="industry-icon">🛎️</div>
+          <div class="industry-title">Hotellerie &amp; Gastronomie</div>
+          <p class="industry-desc">Tischreservierungen, Zimmeranfragen, Öffnungszeiten – Ihr persönlicher KI-Concierge rund um die Uhr.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══ COMPARISON TABLE ═══ -->
+<section class="section" id="vergleich" style="padding-top:2rem">
+  <div class="section-inner">
+    <div data-reveal="up" style="text-align:center;max-width:640px;margin:0 auto 3.5rem">
+      <div class="section-eyebrow">Vergleich</div>
+      <h2 class="section-title" style="max-width:none">Warum telefonagenten.ai?</h2>
+      <p class="section-desc" style="max-width:none;margin-bottom:0">Der direkte Vergleich zeigt: KI schlägt Callcenter – und spart tausende Euro pro Jahr.</p>
+    </div>
+
+    <div class="glass-card" data-reveal="up">
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Merkmal</th>
+              <th>Mitarbeiter</th>
+              <th>Callcenter</th>
+              <th class="col-hi-head">telefonagenten.ai</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Erreichbarkeit</td>
+              <td>Mo–Fr, 9–17 Uhr</td>
+              <td>Begrenzte Zeiten</td>
+              <td class="col-hi"><span class="check-y">✓</span>24/7, 365 Tage</td>
+            </tr>
+            <tr>
+              <td>Kosten/Monat</td>
+              <td>ab 3.000 €</td>
+              <td>ab 800 €</td>
+              <td class="col-hi"><span class="check-y">✓</span>ab 99 €</td>
+            </tr>
+            <tr>
+              <td>Reaktionszeit</td>
+              <td>Klingeln, Warteschleife</td>
+              <td>Warteschleife</td>
+              <td class="col-hi"><span class="check-y">✓</span>Sofort, unter 3 Sek.</td>
+            </tr>
+            <tr>
+              <td>Skalierbarkeit</td>
+              <td>Begrenzt</td>
+              <td>Teuer</td>
+              <td class="col-hi"><span class="check-y">✓</span>Unbegrenzte Gleichzeitigkeit</td>
+            </tr>
+            <tr>
+              <td>Terminbuchung</td>
+              <td>Manuell</td>
+              <td><span class="check-n">✗</span>Meist nicht</td>
+              <td class="col-hi"><span class="check-y">✓</span>Direkt in Kalender</td>
+            </tr>
+            <tr>
+              <td>DSGVO-konform</td>
+              <td>Ja</td>
+              <td>Eingeschränkt</td>
+              <td class="col-hi"><span class="check-y">✓</span>EU-Server Nürnberg</td>
+            </tr>
+            <tr>
+              <td>Einrichtungszeit</td>
+              <td>Wochen (Recruiting)</td>
+              <td>1–2 Wochen</td>
+              <td class="col-hi"><span class="check-y">✓</span>24–48 Stunden</td>
+            </tr>
+            <tr>
+              <td>Anpassbar</td>
+              <td>Begrenzt</td>
+              <td>Skript-basiert</td>
+              <td class="col-hi"><span class="check-y">✓</span>Vollständig individuell</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ PRICING ═══ -->
+<section class="section" id="preise">
+  <div class="section-inner">
+    <div data-reveal="up" style="text-align:center;max-width:640px;margin:0 auto 4rem">
+      <div class="section-eyebrow">Preise</div>
+      <h2 class="section-title" style="max-width:none">Transparent. Monatlich kündbar.</h2>
+      <p class="section-desc" style="max-width:none;margin-bottom:0">Kein versteckter Kleindruck. Kein Jahresvertrag. Starten Sie heute – und kündigen wenn Sie möchten.</p>
+    </div>
+
+    <div class="pricing-grid" data-reveal="up">
+
+      <!-- Solo -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Solo</div>
+        <div class="pricing-price"><sup>€</sup>99<sub>/Monat</sub></div>
+        <p class="pricing-tagline">Perfekt für Selbstständige und Einzelpraxen</p>
+        <hr class="pricing-divider"/>
+        <div class="pricing-features">
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 KI-Telefonagent</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Bis 500 Gespräche/Monat</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kalenderintegration</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>E-Mail-Zusammenfassungen</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>DSGVO-konform · EU-Server</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monatlich kündbar</div>
+        </div>
+        <a href="#demo" class="btn-secondary" style="width:100%;justify-content:center">Starten</a>
+      </div>
+
+      <!-- Team (Featured) -->
+      <div class="pricing-card pricing-card-featured">
+        <div class="pricing-badge-wrap">
+          <span class="pricing-badge">Empfohlen</span>
+        </div>
+        <div class="pricing-tier">Team</div>
+        <div class="pricing-price"><sup>€</sup>299<sub>/Monat</sub></div>
+        <p class="pricing-tagline">Für Teams, Praxen und wachsende Betriebe</p>
+        <hr class="pricing-divider"/>
+        <div class="pricing-features">
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><strong>3 KI-Telefonagenten</strong></div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Bis 2.000 Gespräche/Monat</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Multi-Kalender-Integration</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>CRM-Anbindung</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Anruf-Transkripte</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Prioritäts-Support</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monatlich kündbar</div>
+        </div>
+        <a href="#demo" class="btn-primary" style="width:100%;justify-content:center">Starten</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-price" style="font-size:2rem">Auf Anfrage</div>
+        <p class="pricing-tagline">Für Unternehmen mit hohem Anrufvolumen und individuellen Anforderungen</p>
+        <hr class="pricing-divider"/>
+        <div class="pricing-features">
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unbegrenzte Agenten</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unbegrenzte Gespräche</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Eigene Telefonnummer(n)</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>White-Label möglich</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SLA-Garantie</div>
+          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Persönlicher Account Manager</div>
+        </div>
+        <a href="mailto:info@ki.services" class="btn-secondary" style="width:100%;justify-content:center">Kontakt aufnehmen</a>
+      </div>
+
+    </div>
+
+    <!-- Onboarding add-ons -->
+    <div style="margin-top:3rem;text-align:center" data-reveal="up">
+      <p style="font-size:.875rem;color:rgba(148,163,184,.65);margin-bottom:1.25rem">Einmalige Einrichtung – optional dazu buchbar:</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:1.25rem 1.75rem;text-align:left">
+          <div style="font-weight:700;color:#fff;font-size:.95rem;margin-bottom:.25rem">KI-Onboarding</div>
+          <div style="font-size:1.25rem;font-weight:800;color:#60a5fa;font-family:'Syne',sans-serif;margin-bottom:.375rem">149 €</div>
+          <div style="font-size:.8rem;color:rgba(148,163,184,.7)">Fertig-Prompt + Einrichtungsanleitung</div>
+        </div>
+        <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.25);border-radius:1rem;padding:1.25rem 1.75rem;text-align:left">
+          <div style="font-weight:700;color:#fff;font-size:.95rem;margin-bottom:.25rem">Persönliches Onboarding</div>
+          <div style="font-size:1.25rem;font-weight:800;color:#60a5fa;font-family:'Syne',sans-serif;margin-bottom:.375rem">2.000 €</div>
+          <div style="font-size:.8rem;color:rgba(148,163,184,.7)">Experte richtet alles vollständig ein</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══ CTA / DEMO FORM ═══ -->
+<section class="cta-section" id="demo">
+  <div class="cta-glow"></div>
+  <div class="cta-inner" data-reveal="up">
+    <div class="section-eyebrow" style="text-align:center">Demo anfragen</div>
+    <h2 style="font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:1rem">Starten Sie noch heute.</h2>
+    <p style="color:rgba(148,163,184,.8);font-size:1.0625rem;line-height:1.7;margin-bottom:0">Oder rufen Sie einfach an und sprechen Sie mit unserem KI-Agenten: <a href="tel:+493075679131" style="color:#22d3ee;font-weight:600;text-decoration:none">+49 30 75679131</a></p>
+
+    <form class="demo-form" id="demoForm" onsubmit="handleDemoForm(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="name">Ihr Name *</label>
+          <input type="text" id="name" name="name" placeholder="Max Mustermann" required />
+        </div>
+        <div class="form-field">
+          <label for="phone">Telefon *</label>
+          <input type="tel" id="phone" name="phone" placeholder="+49 30 ..." required />
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="email">E-Mail *</label>
+        <input type="email" id="email" name="email" placeholder="ihre@email.de" required />
+      </div>
+      <div class="form-field">
+        <label for="branche">Ihre Branche</label>
+        <select id="branche" name="branche">
+          <option value="">Bitte wählen</option>
+          <option value="arzt">Arzt / Praxis</option>
+          <option value="physiotherapie">Physiotherapie</option>
+          <option value="friseur">Friseur / Beauty</option>
+          <option value="immobilien">Immobilien</option>
+          <option value="handwerk">Handwerk</option>
+          <option value="kanzlei">Kanzlei / Beratung</option>
+          <option value="andere">Andere</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary" style="justify-content:center;padding:1rem">
+        Demo anfragen – kostenlos
+      </button>
+      <p style="font-size:.75rem;color:rgba(148,163,184,.45);text-align:center">Kein Spam. Kein Vertrag. Rückmeldung innerhalb von 24 Stunden.</p>
+    </form>
+    <div id="formSuccess" style="display:none;margin-top:1.5rem;text-align:center;padding:1.5rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:1rem">
+      <div style="font-size:1.5rem;margin-bottom:.5rem">✅</div>
+      <div style="font-weight:700;color:#fff;margin-bottom:.25rem">Danke! Wir melden uns bald.</div>
+      <div style="font-size:.875rem;color:rgba(148,163,184,.7)">Oder rufen Sie uns direkt an: <a href="tel:+493075679131" style="color:#22d3ee">+49 30 75679131</a></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FAQ ═══ -->
+<section class="section" id="faq" style="padding-top:2rem">
+  <div class="section-inner">
+    <div data-reveal="up" style="text-align:center;max-width:640px;margin:0 auto 3rem">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title" style="max-width:none">Häufige Fragen</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Was ist ein KI-Telefonagent?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-body"><p>Ein KI-Telefonagent ist ein KI-System, das eingehende und ausgehende Telefonanrufe automatisch abwickelt – über das klassische Telefonnetz (SIP/PSTN). Er nimmt Anrufe entgegen, bucht Termine, beantwortet Fragen und leitet bei Bedarf weiter – in natürlichem Deutsch, ohne Warteschleife.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Ist der Telefonagent DSGVO-konform?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-body"><p>Ja. Unsere Lösung ist vollständig DSGVO-konform mit EU-Hosting auf deutschen Servern in Nürnberg. Alle Gesprächsdaten bleiben in der EU. Auf Wunsch erstellen wir einen Auftragsverarbeitungsvertrag (AV-Vertrag) für Sie.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Wie schnell kann ich starten?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-body"><p>Mit dem KI-Onboarding (149 €) erhalten Sie in kürzester Zeit Ihren fertigen Prompt und können sofort starten. Beim persönlichen Onboarding (2.000 €) richtet ein Experte alles vollständig für Sie ein – in der Regel innerhalb von 24 bis 48 Stunden.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Kann der Agent Termine direkt buchen?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-body"><p>Ja. Der KI-Telefonagent kann direkt in Ihren Kalender (Google Calendar, Outlook, Calendly u.v.m.) integriert werden und Termine automatisch buchen, verschieben oder absagen – inklusive automatischer Bestätigung an den Kunden.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Brauche ich technisches Wissen?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-body"><p>Nein. Unser Onboarding-Team übernimmt alles – von der Rufweiterleitung bis zur Kalenderanbindung. Sie müssen lediglich Ihr Telefon so einrichten, dass Anrufe weitergeleitet werden, was in 2 Minuten erledigt ist.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Kann ich jederzeit kündigen?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-body"><p>Ja, alle Abonnements sind monatlich kündbar – ohne Mindestlaufzeit und ohne versteckte Gebühren. Sie kündigen einfach per E-Mail zum Monatsende.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
+          </div>
+          <div class="footer-logo-text">telefonagenten<span>.ai</span></div>
+        </a>
+        <p class="footer-tagline">Ihr KI-Telefonassistent – rund um die Uhr, DSGVO-konform, in natürlichem Deutsch. Ein Service von ki.services.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Produkt</h4>
+        <ul>
+          <li><a href="#wie-es-funktioniert">So funktioniert's</a></li>
+          <li><a href="#branchen">Branchen</a></li>
+          <li><a href="#vergleich">Vergleich</a></li>
+          <li><a href="#preise">Preise</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#demo">Demo anfragen</a></li>
+          <li><a href="tel:+493075679131">+49 30 75679131</a></li>
+          <li><a href="mailto:info@ki.services">info@ki.services</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a href="/impressum.html">Impressum</a></li>
+          <li><a href="/datenschutz.html">Datenschutz</a></li>
+          <li><a href="/agb.html">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 telefonagenten.ai – ein Service von ki.services · Alle Rechte vorbehalten</div>
+      <div class="footer-legal">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="/agb.html">AGB</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+  // ── Mobile Menu ──
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconMenu = document.getElementById('iconMenu');
+  const iconClose = document.getElementById('iconClose');
+
+  mobileToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    iconMenu.style.display = mobileMenu.classList.contains('open') ? 'none' : 'block';
+    iconClose.style.display = mobileMenu.classList.contains('open') ? 'block' : 'none';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    iconMenu.style.display = 'block';
+    iconClose.style.display = 'none';
+  }));
+
+  // ── Industry Tabs ──
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + target).classList.add('active');
+    });
+  });
+
+  // ── FAQ Accordion ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── Scroll Reveal ──
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+  // ── Stats Counter ──
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1400;
+        const step = Math.ceil(target / (duration / 16));
+        let current = 0;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = current.toLocaleString('de-DE');
+          if (current >= target) clearInterval(timer);
+        }, 16);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+  // ── Demo Form ──
+  function handleDemoForm(e) {
+    e.preventDefault();
+    document.getElementById('demoForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // ── Smooth scroll for anchor links ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
