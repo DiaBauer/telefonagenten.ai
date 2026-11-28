@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Telefonagenten.ai – KI-Telefonassistent 24/7 | Automatisch erreichbar</title>
-  <meta name="description" content="KI-Telefonagenten für Friseure, Physiotherapeuten, Immobilienmakler & mehr. Automatische Terminbuchung, 24/7 erreichbar, DSGVO-konform. Jetzt live testen: +49 30 75679131" />
-  <meta name="keywords" content="Telefonagent, KI Telefonassistent, AI Telefon, automatische Terminbuchung, Sprachassistent, 24/7 erreichbar, DSGVO-konform" />
+  <meta name="description" content="KI-Telefonagenten für Friseure, Physiotherapeuten, Immobilienmakler & mehr. Terminunterstützung, 24/7 erreichbar, datenschutzbewusst geplant. Jetzt live testen: +49 30 75679131" />
+  <meta name="keywords" content="Telefonagent, KI Telefonassistent, AI Telefon, automatische Terminbuchung, Sprachassistent, 24/7 erreichbar, Datenschutz" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="telefonagenten.ai – ein Service von ki.services" />
   <link rel="canonical" href="https://telefonagenten.ai/" />
@@ -26,10 +26,7 @@
     "description": "KI-Telefonassistent für Unternehmen – automatische Terminbuchung, Kundenservice und 24/7-Erreichbarkeit",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Telefon / SIP / PSTN",
-    "offers": [
-      { "@type": "Offer", "name": "Solo", "price": "99", "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Team", "price": "299", "priceCurrency": "EUR" }
-    ],
+    "offers": { "@type": "Offer", "name": "Solo", "price": "99", "priceCurrency": "EUR", "url": "https://ki.services/telefon-agenten#preise", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "99", "priceCurrency": "EUR", "unitText": "Monat" } },
     "url": "https://telefonagenten.ai",
     "provider": { "@type": "Organization", "name": "ki.services", "url": "https://ki.services" }
   }
@@ -40,7 +37,7 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "Was ist ein KI-Telefonagent?", "acceptedAnswer": { "@type": "Answer", "text": "Ein KI-Telefonagent ist ein KI-System, das eingehende und ausgehende Telefonanrufe automatisch abwickelt – über das klassische Telefonnetz. Er nimmt Anrufe entgegen, bucht Termine, beantwortet Fragen und leitet bei Bedarf weiter." } },
-      { "@type": "Question", "name": "Ist der Telefonagent DSGVO-konform?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Unsere Lösung ist vollständig DSGVO-konform mit EU-Hosting auf deutschen Servern in Nürnberg." } },
+      { "@type": "Question", "name": "Wie wird der Datenschutz berücksichtigt?", "acceptedAnswer": { "@type": "Answer", "text": "Wir planen den Einsatz datenschutzbewusst. Hosting, beteiligte Anbieter, Datenflüsse und erforderliche Vereinbarungen zur Auftragsverarbeitung werden für das konkrete Setup geprüft." } },
       { "@type": "Question", "name": "Wie schnell kann ich starten?", "acceptedAnswer": { "@type": "Answer", "text": "Mit dem KI-Onboarding (149 €) erhalten Sie in kürzester Zeit Ihren fertigen Prompt. Beim persönlichen Onboarding (2.000 €) richtet ein Experte alles vollständig für Sie ein." } },
       { "@type": "Question", "name": "Kann der Agent Termine buchen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Der KI-Telefonagent kann direkt in Ihren Kalender (Google Calendar, Outlook, u.v.m.) integriert werden." } }
     ]
@@ -50,7 +47,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Alpine.js -->
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -91,7 +88,7 @@
     }
 
     /* ── TYPOGRAPHY ── */
-    h1, h2, h3, h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+    h1, h2, h3, h4 { font-family: 'Inter', system-ui, sans-serif; line-height: 1.2; letter-spacing: -0.035em; font-weight: 650; text-wrap: balance; }
     .gradient-text {
       background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
       -webkit-background-clip: text;
@@ -160,7 +157,7 @@
       box-shadow: 0 0 20px rgba(59,130,246,.4);
       flex-shrink: 0;
     }
-    .nav-logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff; }
+    .nav-logo-text { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff; }
     .nav-logo-text span { color: #22d3ee; }
     .nav-logo-sub { font-size: .7rem; color: rgba(148,163,184,.6); margin-top: -2px; font-family: 'Inter', sans-serif; }
     .nav-links { display: flex; align-items: center; gap: 2rem; }
@@ -250,8 +247,8 @@
     }
     .hero h1 {
       font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 800; color: #fff;
-      margin-bottom: 1.5rem; line-height: 1.1;
+      font-weight: 700; color: #fff;
+      margin-bottom: 1.5rem; line-height: 1.14;
     }
     .hero p {
       font-size: 1.125rem; color: rgba(203,213,225,.8);
@@ -402,7 +399,7 @@
       text-align: center; padding: 2rem 1.5rem;
     }
     .stat-number {
-      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-family: 'Inter', system-ui, sans-serif; font-weight: 700;
       font-size: clamp(2.25rem, 4vw, 3.5rem);
       background: linear-gradient(135deg, #fff 30%, #06b6d4 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -442,7 +439,7 @@
     }
     .step-card { position: relative; }
     .step-number {
-      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-family: 'Inter', system-ui, sans-serif; font-weight: 800;
       font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
       color: #3b82f6; margin-bottom: 1.25rem;
     }
@@ -566,7 +563,7 @@
     }
     .pricing-tier { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(148,163,184,.7); margin-bottom: 1rem; }
     .pricing-price {
-      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-family: 'Inter', system-ui, sans-serif; font-weight: 700;
       font-size: clamp(2.25rem, 4vw, 3rem);
       color: #fff; line-height: 1;
     }
@@ -655,7 +652,7 @@
     .footer-brand { max-width: 280px; }
     .footer-logo { display: flex; align-items: center; gap: .625rem; margin-bottom: .875rem; text-decoration: none; }
     .footer-logo-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #3b82f6, #06b6d4); display: flex; align-items: center; justify-content: center; }
-    .footer-logo-text { font-family: 'Syne', sans-serif; font-weight: 700; color: #fff; font-size: 1rem; }
+    .footer-logo-text { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; color: #fff; font-size: 1rem; }
     .footer-logo-text span { color: #22d3ee; }
     .footer-tagline { font-size: .85rem; color: rgba(148,163,184,.65); line-height: 1.6; }
     .footer-col h4 { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(148,163,184,.6); margin-bottom: 1rem; }
@@ -711,6 +708,20 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #020c18; }
     ::-webkit-scrollbar-thumb { background: rgba(59,130,246,.4); border-radius: 3px; }
+      /* Lesbarkeit und Bewegungspräferenz */
+    .section-desc, .industry-desc { line-height:1.7; }
+    .industry-desc, .widget-disclaimer, .trust-item { color:#cbd5e1; }
+    .nav-logo-text, .footer-logo-text { letter-spacing:-.025em; }
+    @media (max-width: 600px) {
+      .hero h1 { font-size:clamp(2rem,8vw,2.75rem); }
+      .btn-xl { font-size:1rem; padding:.9rem 1.15rem; }
+      .hero { padding-top:95px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { animation-duration:.001s!important; transition-duration:.001s!important; }
+      [data-reveal], .bubble { opacity:1; transform:none; }
+    }
   </style>
 </head>
 
@@ -733,7 +744,7 @@
       <a href="#wie-es-funktioniert">So funktioniert's</a>
       <a href="#branchen">Branchen</a>
       <a href="#vergleich">Vergleich</a>
-      <a href="#preise">Preise</a>
+      <a href="https://ki.services/telefon-agenten#preise">Preise bei KI.services</a>
       <a href="#faq">FAQ</a>
     </div>
 
@@ -755,7 +766,7 @@
     <a href="#wie-es-funktioniert">So funktioniert's</a>
     <a href="#branchen">Branchen</a>
     <a href="#vergleich">Vergleich</a>
-    <a href="#preise">Preise</a>
+    <a href="https://ki.services/telefon-agenten#preise">Preise bei KI.services</a>
     <a href="#faq">FAQ</a>
     <a href="tel:+493075679131" class="btn-primary" style="justify-content:center;margin-top:.5rem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
@@ -773,21 +784,21 @@
     <div>
       <div class="hero-badge">
         <span class="badge-dot"></span>
-        Live &amp; DSGVO-konform · EU-Server Deutschland
+        Live-Demo · Datenschutzbewusst geplant
       </div>
 
-      <h1>Ihr Telefon beantwortet<br/><span class="gradient-text">sich von selbst.</span></h1>
+      <h1>Ihr Unternehmen bleibt erreichbar.<br/><span class="gradient-text">Auch wenn Sie gerade keine Zeit haben.</span></h1>
 
-      <p>KI-Telefonagenten übernehmen Ihre Anrufe — <strong style="color:#fff">24/7</strong>, in natürlichem Deutsch, ohne Wartezeiten. Termine buchen, Fragen beantworten, Kunden betreuen — vollautomatisch.</p>
+      <p>Ein KI-Telefonagent nimmt Ihre Anrufe entgegen, beantwortet häufige Fragen und unterstützt bei Terminen – auch außerhalb Ihrer Bürozeiten. So bleibt Ihrem Team mehr Zeit für die eigentliche Arbeit.</p>
 
       <div class="hero-ctas">
         <a href="tel:+493075679131" class="btn-primary btn-xl">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
           Jetzt live testen
         </a>
-        <a href="#demo" class="btn-secondary btn-xl">
+        <a href="https://ki.services/telefon-agenten" class="btn-secondary btn-xl">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-          Demo anfragen
+          Leistungen &amp; Preise ansehen
         </a>
       </div>
 
@@ -798,7 +809,7 @@
         </span>
         <span class="trust-item">
           <svg class="trust-icon" width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          DSGVO-konform
+          Datenschutz im Blick
         </span>
         <span class="trust-item">
           <svg class="trust-icon" width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
@@ -806,7 +817,7 @@
         </span>
         <span class="trust-item">
           <svg class="trust-icon" width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          Server in Deutschland
+          Hosting projektbezogen
         </span>
       </div>
     </div>
@@ -962,7 +973,7 @@
   <div class="section-inner">
     <div data-reveal="up">
       <div class="section-eyebrow">Branchen</div>
-      <h2 class="section-title">Für jede Branche der perfekte Agent</h2>
+      <h2 class="section-title">Ein Telefonagent für Ihre Branche</h2>
       <p class="section-desc">Jeder KI-Agent wird auf Ihre Branche und Ihr Unternehmen zugeschnitten. Hier sind die beliebtesten Einsatzbereiche.</p>
     </div>
 
@@ -981,12 +992,12 @@
         <div class="industry-card glass-card">
           <div class="industry-icon">💆</div>
           <div class="industry-title">Physiotherapeut</div>
-          <p class="industry-desc">Termine buchen, Warteliste verwalten, Rezepte abfragen – der KI-Agent betreut Patienten professionell und empathisch.</p>
+          <p class="industry-desc">Organisatorische Terminanfragen und Wartelisten vorbereiten; bei medizinischen Fragen an das Praxisteam übergeben.</p>
         </div>
         <div class="industry-card glass-card">
           <div class="industry-icon">🦷</div>
           <div class="industry-title">Zahnarzt / Arztpraxis</div>
-          <p class="industry-desc">Terminbuchung mit Recall, Rezeptanfragen und Weiterleitung bei Notfällen. Entlastet das Praxisteam massiv.</p>
+          <p class="industry-desc">Terminwünsche und Rückrufanfragen organisatorisch erfassen. Keine medizinische Beratung oder Notfallbewertung.</p>
         </div>
         <div class="industry-card glass-card">
           <div class="industry-icon">💇</div>
@@ -1060,6 +1071,20 @@
 </section>
 
 
+<!-- ═══ PRODUKTÜBERGANG ═══ -->
+<section class="section" style="padding-top:0;padding-bottom:2.5rem" aria-labelledby="produkt-weiter">
+  <div class="section-inner">
+    <div class="glass-card" style="display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap">
+      <div style="flex:1 1 320px">
+        <div class="section-eyebrow">KI.services · Ihre Dachmarke</div>
+        <h2 id="produkt-weiter" style="font-size:clamp(1.5rem,3vw,2rem);margin:.5rem 0 .75rem">Welcher Telefonagent passt zu Ihrem Betrieb?</h2>
+        <p style="color:#cbd5e1;line-height:1.65">Auf unserer zentralen Produktseite finden Sie alle Leistungen, Preise, Einrichtungsmöglichkeiten und den direkten Kontakt.</p>
+      </div>
+      <a class="btn-primary btn-xl" href="https://ki.services/telefon-agenten">Telefonagenten entdecken →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ COMPARISON TABLE ═══ -->
 <section class="section" id="vergleich" style="padding-top:2rem">
   <div class="section-inner">
@@ -1112,10 +1137,10 @@
               <td class="col-hi"><span class="check-y">✓</span>Direkt in Kalender</td>
             </tr>
             <tr>
-              <td>DSGVO-konform</td>
-              <td>Ja</td>
-              <td>Eingeschränkt</td>
-              <td class="col-hi"><span class="check-y">✓</span>EU-Server Nürnberg</td>
+              <td>Datenschutz &amp; Hosting</td>
+              <td>Abhängig vom Betrieb</td>
+              <td>Abhängig vom Anbieter</td>
+              <td class="col-hi">Prüfung je Setup</td>
             </tr>
             <tr>
               <td>Einrichtungszeit</td>
@@ -1137,101 +1162,25 @@
 </section>
 
 
-<!-- ═══ PRICING ═══ -->
+<!-- ═══ PREISE – zentrale Tarifquelle KI.services ═══ -->
 <section class="section" id="preise">
   <div class="section-inner">
-    <div data-reveal="up" style="text-align:center;max-width:640px;margin:0 auto 4rem">
-      <div class="section-eyebrow">Preise</div>
-      <h2 class="section-title" style="max-width:none">Transparent. Monatlich kündbar.</h2>
-      <p class="section-desc" style="max-width:none;margin-bottom:0">Kein versteckter Kleindruck. Kein Jahresvertrag. Starten Sie heute – und kündigen wenn Sie möchten.</p>
+    <div class="glass-card" style="text-align:center;max-width:760px;margin:0 auto">
+      <div class="section-eyebrow">Preise &amp; Einrichtung</div>
+      <h2 class="section-title" style="max-width:none">Telefonagenten ab 99 € pro Monat</h2>
+      <p class="section-desc" style="max-width:none;margin:0 auto 1.5rem">Die aktuellen Minutenkontingente, Tarife und Einrichtungsoptionen finden Sie zentral bei KI.services. So erhalten Sie ein abgestimmtes Angebot statt unterschiedlicher Preislisten.</p>
+      <a href="https://ki.services/telefon-agenten#preise" class="btn-primary btn-xl">Alle Tarife &amp; Leistungen ansehen →</a>
+      <p style="color:#cbd5e1;font-size:.875rem;margin-top:1rem">Für Unternehmen; Preise netto zzgl. Umsatzsteuer.</p>
     </div>
-
-    <div class="pricing-grid" data-reveal="up">
-
-      <!-- Solo -->
-      <div class="pricing-card">
-        <div class="pricing-tier">Solo</div>
-        <div class="pricing-price"><sup>€</sup>99<sub>/Monat</sub></div>
-        <p class="pricing-tagline">Perfekt für Selbstständige und Einzelpraxen</p>
-        <hr class="pricing-divider"/>
-        <div class="pricing-features">
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 KI-Telefonagent</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Bis 500 Gespräche/Monat</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kalenderintegration</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>E-Mail-Zusammenfassungen</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>DSGVO-konform · EU-Server</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monatlich kündbar</div>
-        </div>
-        <a href="#demo" class="btn-secondary" style="width:100%;justify-content:center">Starten</a>
-      </div>
-
-      <!-- Team (Featured) -->
-      <div class="pricing-card pricing-card-featured">
-        <div class="pricing-badge-wrap">
-          <span class="pricing-badge">Empfohlen</span>
-        </div>
-        <div class="pricing-tier">Team</div>
-        <div class="pricing-price"><sup>€</sup>299<sub>/Monat</sub></div>
-        <p class="pricing-tagline">Für Teams, Praxen und wachsende Betriebe</p>
-        <hr class="pricing-divider"/>
-        <div class="pricing-features">
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><strong>3 KI-Telefonagenten</strong></div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Bis 2.000 Gespräche/Monat</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Multi-Kalender-Integration</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>CRM-Anbindung</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Anruf-Transkripte</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Prioritäts-Support</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monatlich kündbar</div>
-        </div>
-        <a href="#demo" class="btn-primary" style="width:100%;justify-content:center">Starten</a>
-      </div>
-
-      <!-- Enterprise -->
-      <div class="pricing-card">
-        <div class="pricing-tier">Enterprise</div>
-        <div class="pricing-price" style="font-size:2rem">Auf Anfrage</div>
-        <p class="pricing-tagline">Für Unternehmen mit hohem Anrufvolumen und individuellen Anforderungen</p>
-        <hr class="pricing-divider"/>
-        <div class="pricing-features">
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unbegrenzte Agenten</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unbegrenzte Gespräche</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Eigene Telefonnummer(n)</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>White-Label möglich</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SLA-Garantie</div>
-          <div class="pricing-feat"><svg class="feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Persönlicher Account Manager</div>
-        </div>
-        <a href="mailto:info@ki.services" class="btn-secondary" style="width:100%;justify-content:center">Kontakt aufnehmen</a>
-      </div>
-
-    </div>
-
-    <!-- Onboarding add-ons -->
-    <div style="margin-top:3rem;text-align:center" data-reveal="up">
-      <p style="font-size:.875rem;color:rgba(148,163,184,.65);margin-bottom:1.25rem">Einmalige Einrichtung – optional dazu buchbar:</p>
-      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
-        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:1.25rem 1.75rem;text-align:left">
-          <div style="font-weight:700;color:#fff;font-size:.95rem;margin-bottom:.25rem">KI-Onboarding</div>
-          <div style="font-size:1.25rem;font-weight:800;color:#60a5fa;font-family:'Syne',sans-serif;margin-bottom:.375rem">149 €</div>
-          <div style="font-size:.8rem;color:rgba(148,163,184,.7)">Fertig-Prompt + Einrichtungsanleitung</div>
-        </div>
-        <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.25);border-radius:1rem;padding:1.25rem 1.75rem;text-align:left">
-          <div style="font-weight:700;color:#fff;font-size:.95rem;margin-bottom:.25rem">Persönliches Onboarding</div>
-          <div style="font-size:1.25rem;font-weight:800;color:#60a5fa;font-family:'Syne',sans-serif;margin-bottom:.375rem">2.000 €</div>
-          <div style="font-size:.8rem;color:rgba(148,163,184,.7)">Experte richtet alles vollständig ein</div>
-        </div>
-      </div>
-    </div>
-
   </div>
 </section>
-
 
 <!-- ═══ CTA / DEMO FORM ═══ -->
 <section class="cta-section" id="demo">
   <div class="cta-glow"></div>
   <div class="cta-inner" data-reveal="up">
     <div class="section-eyebrow" style="text-align:center">Demo anfragen</div>
-    <h2 style="font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:1rem">Starten Sie noch heute.</h2>
+    <h2 style="font-family:'Inter',system-ui,sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:1rem">Starten Sie noch heute.</h2>
     <p style="color:rgba(148,163,184,.8);font-size:1.0625rem;line-height:1.7;margin-bottom:0">Oder rufen Sie einfach an und sprechen Sie mit unserem KI-Agenten: <a href="tel:+493075679131" style="color:#22d3ee;font-weight:600;text-decoration:none">+49 30 75679131</a></p>
 
     <form class="demo-form" id="demoForm" onsubmit="handleDemoForm(event)">
@@ -1263,14 +1212,14 @@
         </select>
       </div>
       <button type="submit" class="btn-primary" style="justify-content:center;padding:1rem">
-        Demo anfragen – kostenlos
+        E-Mail-Anfrage vorbereiten
       </button>
-      <p style="font-size:.75rem;color:rgba(148,163,184,.45);text-align:center">Kein Spam. Kein Vertrag. Rückmeldung innerhalb von 24 Stunden.</p>
+      <p style="font-size:.75rem;color:rgba(148,163,184,.45);text-align:center">Öffnet Ihr E-Mail-Programm mit einem Entwurf. Erst wenn Sie die E-Mail selbst absenden, erhalten wir Ihre Anfrage. Alternativ können Sie das <a href="https://ki.services/#kontakt" style="color:#22d3ee">Kontaktformular von KI.services</a> nutzen. <a href="/datenschutz.html" style="color:#22d3ee">Datenschutz</a>.</p>
     </form>
-    <div id="formSuccess" style="display:none;margin-top:1.5rem;text-align:center;padding:1.5rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:1rem">
-      <div style="font-size:1.5rem;margin-bottom:.5rem">✅</div>
-      <div style="font-weight:700;color:#fff;margin-bottom:.25rem">Danke! Wir melden uns bald.</div>
-      <div style="font-size:.875rem;color:rgba(148,163,184,.7)">Oder rufen Sie uns direkt an: <a href="tel:+493075679131" style="color:#22d3ee">+49 30 75679131</a></div>
+    <div id="formSuccess" role="status" aria-live="polite" style="display:none;margin-top:1.5rem;text-align:center;padding:1.5rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:1rem">
+      
+      <div style="font-weight:700;color:#fff;margin-bottom:.25rem">Ihr E-Mail-Entwurf wurde vorbereitet.</div>
+      <div style="font-size:.875rem;color:rgba(148,163,184,.7)">Falls sich kein E-Mail-Programm öffnet, schreiben Sie an <a href="mailto:kontakt@ki.services" style="color:#22d3ee">kontakt@ki.services</a> oder rufen Sie an: <a href="tel:+493075679131" style="color:#22d3ee">+49 30 75679131</a></div>
     </div>
   </div>
 </section>
@@ -1297,12 +1246,12 @@
 
       <div class="faq-item">
         <button class="faq-btn" onclick="toggleFaq(this)">
-          Ist der Telefonagent DSGVO-konform?
+          Wie wird der Datenschutz berücksichtigt?
           <span class="faq-icon">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </span>
         </button>
-        <div class="faq-body"><p>Ja. Unsere Lösung ist vollständig DSGVO-konform mit EU-Hosting auf deutschen Servern in Nürnberg. Alle Gesprächsdaten bleiben in der EU. Auf Wunsch erstellen wir einen Auftragsverarbeitungsvertrag (AV-Vertrag) für Sie.</p></div>
+        <div class="faq-body"><p>Wir planen den Einsatz datenschutzbewusst. Hosting, beteiligte Anbieter, Datenflüsse und erforderliche Vereinbarungen zur Auftragsverarbeitung werden für das konkrete Setup geprüft.</p></div>
       </div>
 
       <div class="faq-item">
@@ -1360,7 +1309,7 @@
           </div>
           <div class="footer-logo-text">telefonagenten<span>.ai</span></div>
         </a>
-        <p class="footer-tagline">Ihr KI-Telefonassistent – rund um die Uhr, DSGVO-konform, in natürlichem Deutsch. Ein Service von ki.services.</p>
+        <p class="footer-tagline">Ihr KI-Telefonassistent – rund um die Uhr, datenschutzbewusst geplant, in natürlichem Deutsch. Ein Service von <a href="https://ki.services/telefon-agenten" style="color:#22d3ee">KI.services</a>.</p>
       </div>
 
       <div class="footer-col">
@@ -1369,7 +1318,7 @@
           <li><a href="#wie-es-funktioniert">So funktioniert's</a></li>
           <li><a href="#branchen">Branchen</a></li>
           <li><a href="#vergleich">Vergleich</a></li>
-          <li><a href="#preise">Preise</a></li>
+          <li><a href="https://ki.services/telefon-agenten#preise">Preise bei KI.services</a></li>
         </ul>
       </div>
 
@@ -1379,7 +1328,7 @@
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#demo">Demo anfragen</a></li>
           <li><a href="tel:+493075679131">+49 30 75679131</a></li>
-          <li><a href="mailto:info@ki.services">info@ki.services</a></li>
+          <li><a href="mailto:kontakt@ki.services">kontakt@ki.services</a></li>
         </ul>
       </div>
 
@@ -1477,14 +1426,29 @@
   // ── Demo Form ──
   function handleDemoForm(e) {
     e.preventDefault();
-    document.getElementById('demoForm').style.display = 'none';
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const industry = form.elements.branche.selectedOptions[0]?.textContent || 'Nicht angegeben';
+    const body = [
+      'Guten Tag, ich interessiere mich für eine Telefonagenten-Demo.',
+      '',
+      'Name: ' + data.get('name'),
+      'Telefon: ' + data.get('phone'),
+      'E-Mail: ' + data.get('email'),
+      'Branche: ' + (data.get('branche') ? industry : 'Nicht angegeben')
+    ].join('\n');
+    const draft = 'mailto:kontakt@ki.services?subject=' + encodeURIComponent('Demo-Anfrage Telefonagenten.ai') + '&body=' + encodeURIComponent(body);
     document.getElementById('formSuccess').style.display = 'block';
+    window.location.href = draft;
   }
 
   // ── Smooth scroll for anchor links ──
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
+      const href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
