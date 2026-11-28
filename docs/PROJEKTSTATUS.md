@@ -14,3 +14,9 @@
 
 - Pauschale DSGVO-/Hosting-Garantien auf der Landingpage einschließlich FAQ-JSON-LD, Vergleich und Metadaten durch projektbezogene Formulierungen ersetzt. Grundlage: KI.services Markenbriefing und bestehende Standards. Keine technische Anbieter- oder Rechtsprüfung behauptet; tatsächliche Datenflüsse und AVV bleiben offen.
 - Code-Commit: `d82682b11f8591b9ff34157490436178c8d9dc11`. Statische Prüfung: Textanker und JSON-LD-Parsing bestanden; echte Browser-/Funktionsprüfung und unabhängige Abnahme offen. Gestaltung und Formulare erhalten, keine Produktivänderung.
+
+## Ergänzung – Branchen-Landingpage und Typografie
+
+- Syne durch Inter mit System-Fallback ersetzt; bessere Lesbarkeit, mobile Überschrift und reduzierte Bewegung. Farben, Illustrationen und Grundlayout bleiben erhalten.
+- Nach den Branchenbeispielen prominenter Übergang zu KI.services/telefon-agenten. Preisdetails zentral statt widersprüchlicher Gesprächs-/Minutenkontingente; bestehender Einstiegspreis 99 EUR/Monat bleibt unverändert. Lokales Demoformular bleibt erhalten; Kontaktadresse an Dachmarke angeglichen. Keine automatische Weiterleitung.
+- Code-Commit `0210470193ca2f2829d42ea4d47e8ff9d400e2fa`; statische Prüfung von Links, Formular, Typografie und JSON-LD bestanden. Zielanker auf KI.services im parallelen Entwurf nachzuführen; reale Browser-/Mobil-/Versandprüfung offen. Keine Produktionsänderung.
