@@ -9,3 +9,8 @@
 
 - Dachmarke KI.services bleibt erhalten; bestehende Demoformular-Optik unverändert. Zusätzlich direkter Zugang zum zentralen KI.services-Kontaktformular als Alternative zum E-Mail-Entwurf. Keine automatische Übermittlung von Formulardaten zwischen Domains. Echte Direktversand-Anbindung und Tests offen.
 - Code-Commit: `6b70f49ec363230a4f48bf2365aad4a18f65f6f0`. Keine Änderung an Produktion; unabhängige Abnahme offen.
+
+## Ergänzung – belastbare Datenschutzkommunikation
+
+- Pauschale DSGVO-/Hosting-Garantien auf der Landingpage einschließlich FAQ-JSON-LD, Vergleich und Metadaten durch projektbezogene Formulierungen ersetzt. Grundlage: KI.services Markenbriefing und bestehende Standards. Keine technische Anbieter- oder Rechtsprüfung behauptet; tatsächliche Datenflüsse und AVV bleiben offen.
+- Code-Commit: `d82682b11f8591b9ff34157490436178c8d9dc11`. Statische Prüfung: Textanker und JSON-LD-Parsing bestanden; echte Browser-/Funktionsprüfung und unabhängige Abnahme offen. Gestaltung und Formulare erhalten, keine Produktivänderung.
