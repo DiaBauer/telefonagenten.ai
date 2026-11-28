@@ -1263,14 +1263,14 @@
         </select>
       </div>
       <button type="submit" class="btn-primary" style="justify-content:center;padding:1rem">
-        Demo anfragen – kostenlos
+        E-Mail-Anfrage vorbereiten
       </button>
-      <p style="font-size:.75rem;color:rgba(148,163,184,.45);text-align:center">Kein Spam. Kein Vertrag. Rückmeldung innerhalb von 24 Stunden.</p>
+      <p style="font-size:.75rem;color:rgba(148,163,184,.45);text-align:center">Öffnet Ihr E-Mail-Programm mit einem Entwurf. Erst wenn Sie die E-Mail selbst absenden, erhalten wir Ihre Anfrage. <a href="/datenschutz.html" style="color:#22d3ee">Datenschutz</a>.</p>
     </form>
-    <div id="formSuccess" style="display:none;margin-top:1.5rem;text-align:center;padding:1.5rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:1rem">
-      <div style="font-size:1.5rem;margin-bottom:.5rem">✅</div>
-      <div style="font-weight:700;color:#fff;margin-bottom:.25rem">Danke! Wir melden uns bald.</div>
-      <div style="font-size:.875rem;color:rgba(148,163,184,.7)">Oder rufen Sie uns direkt an: <a href="tel:+493075679131" style="color:#22d3ee">+49 30 75679131</a></div>
+    <div id="formSuccess" role="status" aria-live="polite" style="display:none;margin-top:1.5rem;text-align:center;padding:1.5rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:1rem">
+      
+      <div style="font-weight:700;color:#fff;margin-bottom:.25rem">Ihr E-Mail-Entwurf wurde vorbereitet.</div>
+      <div style="font-size:.875rem;color:rgba(148,163,184,.7)">Falls sich kein E-Mail-Programm öffnet, schreiben Sie an <a href="mailto:info@ki.services" style="color:#22d3ee">info@ki.services</a> oder rufen Sie an: <a href="tel:+493075679131" style="color:#22d3ee">+49 30 75679131</a></div>
     </div>
   </div>
 </section>
@@ -1477,14 +1477,29 @@
   // ── Demo Form ──
   function handleDemoForm(e) {
     e.preventDefault();
-    document.getElementById('demoForm').style.display = 'none';
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const industry = form.elements.branche.selectedOptions[0]?.textContent || 'Nicht angegeben';
+    const body = [
+      'Guten Tag, ich interessiere mich für eine Telefonagenten-Demo.',
+      '',
+      'Name: ' + data.get('name'),
+      'Telefon: ' + data.get('phone'),
+      'E-Mail: ' + data.get('email'),
+      'Branche: ' + (data.get('branche') ? industry : 'Nicht angegeben')
+    ].join('\n');
+    const draft = 'mailto:info@ki.services?subject=' + encodeURIComponent('Demo-Anfrage Telefonagenten.ai') + '&body=' + encodeURIComponent(body);
     document.getElementById('formSuccess').style.display = 'block';
+    window.location.href = draft;
   }
 
   // ── Smooth scroll for anchor links ──
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
+      const href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
